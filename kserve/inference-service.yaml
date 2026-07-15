@@ -1,0 +1,22 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: loan-approval-model
+  namespace: ai-platform
+  annotations:
+    autoscaling.knative.dev/target: "10"
+    autoscaling.knative.dev/min-scale: "1"
+    autoscaling.knative.dev/max-scale: "20"
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: sklearn
+      storageUri: "s3://models-bucket/loan-approval/v1/"
+      resources:
+        requests:
+          cpu: 100m
+          memory: 256Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
